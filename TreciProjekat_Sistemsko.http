@@ -1,0 +1,6 @@
+@TreciProjekat_Sistemsko_HostAddress = http://localhost:5157
+
+GET {{TreciProjekat_Sistemsko_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
