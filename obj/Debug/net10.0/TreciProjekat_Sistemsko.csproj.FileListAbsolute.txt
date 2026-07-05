@@ -35,3 +35,16 @@ C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\obj\Debug\net10.0\refint
 C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\obj\Debug\net10.0\TreciProjekat_Sistemsko.pdb
 C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\obj\Debug\net10.0\TreciProjekat_Sistemsko.genruntimeconfig.cache
 C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\obj\Debug\net10.0\ref\TreciProjekat_Sistemsko.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\Akka.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\Microsoft.Win32.SystemEvents.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\System.Drawing.Common.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\System.Security.Permissions.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\System.Windows.Extensions.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\bin\Debug\net10.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Faks\Projekat3_sistemsko_git\TreciProjekat_Sistemsko\obj\Debug\net10.0\TreciProjekat_Sistemsko.sourcelink.json

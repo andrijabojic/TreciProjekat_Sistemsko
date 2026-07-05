@@ -18,6 +18,12 @@ public class BookApiService
         _apiKey = configuration["API_KEY"];
     }
 
+    public IObservable<BookDto> GetBooksPeriodically(string author, TimeSpan interval)
+    {
+        return Observable.Interval(interval)
+            .SelectMany(_ => GetBooks(author));
+    }
+    
     public IObservable<BookDto> GetBooks(string author)
     {
         string url = $"https://www.googleapis.com/books/v1/volumes?q=inauthor:{Uri.EscapeDataString(author)}&key={_apiKey}";
