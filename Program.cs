@@ -32,7 +32,7 @@ lifetime.ApplicationStopping.Register(async () => {
     Console.WriteLine("Sistem uspesno ugasen.");
 });
 
-app.MapGet("/process/{author}", async (string author, Server server) => 
+app.MapGet("/author/{author}", async (string author, Server server) => 
 {
     await server.TriggerProcessingAsync(author);
     

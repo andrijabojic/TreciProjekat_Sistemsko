@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TreciProjekat_Sistemsko")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ed728fbcb52f1a2743c1f878351d0fc4a6acfb1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+be9025fee8b77b55f28799c91f0d47784831cd82")]
 [assembly: System.Reflection.AssemblyProductAttribute("TreciProjekat_Sistemsko")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TreciProjekat_Sistemsko")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

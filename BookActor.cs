@@ -6,27 +6,39 @@ public class BookActor : ReceiveActor
 {
     private readonly List<ProcessedBook> _books = new();
 
-    protected override SupervisorStrategy SupervisorStrategy() =>
-    new OneForOneStrategy(
-        maxNrOfRetries: 10,
-        withinTimeRange: TimeSpan.FromMinutes(1),
-        decider: Decider.From(ex => 
-        {
-            return Directive.Restart;
-        }));
     public BookActor()
     {
+        
+        Context.SetReceiveTimeout(TimeSpan.FromMinutes(3));
+
+        Receive<ReceiveTimeout>(_ =>
+        {
+            Console.WriteLine($"TTL istekao za aktor: {Self.Path.Name}.");
+            Context.Stop(Self);
+        });
         Receive<ProcessBook>(msg =>
         {
-            var description = msg.Book.Description ?? throw new ArgumentNullException("Description is null");
-            
-            var words = description.Split(new[] { ' ', '.', ',', '!', '?' }, StringSplitOptions.RemoveEmptyEntries);
-            int capitalWords = words.Count(w => w.Length > 0 && char.IsUpper(w[0]));
+            Task.Run(() => {
+                var description = msg.Book.Description ?? "Bez opisa";
+                var words = description.Split(new[] { ' ', '.', ',', '!', '?' }, StringSplitOptions.RemoveEmptyEntries);
+                int capitalWords = words.Count(w => w.Length > 0 && char.IsUpper(w[0]));
+                int uniqueWords = words.Select(w => w.ToLower()).Distinct().Count();
+                
+                return new ProcessedBook(msg.Book.Title, capitalWords, uniqueWords);
+            }).PipeTo(Self); 
+        });
 
-            int uniqueWords = words.Select(w => w.ToLower()).Distinct().Count();
-
-            _books.Add(new ProcessedBook(msg.Book.Title, capitalWords, uniqueWords));
-            Console.WriteLine($"Aktor obradio: {msg.Book.Title}");
+        Receive<ProcessedBook>(processed =>
+        {
+            if (!_books.Any(b => b.Title == processed.Title))
+            {
+                _books.Add(processed);
+                Console.WriteLine($"Obrađeno: {processed.Title}");
+            }
+            else
+            {
+                Console.WriteLine($"Knjiga '{processed.Title}' je vec u memoriji.");
+            }
         });
 
         Receive<GetStats>(_ =>

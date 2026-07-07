@@ -3,6 +3,7 @@ namespace TreciProjekat_Sistemsko;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json.Linq;
@@ -15,22 +16,35 @@ public class BookApiService
     public BookApiService(HttpClient httpClient, IConfiguration configuration)
     {
         _httpClient = httpClient;
+        if (!_httpClient.DefaultRequestHeaders.Contains("User-Agent"))
+        {
+            _httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0");
+        }
         _apiKey = configuration["API_KEY"];
     }
 
     public IObservable<BookDto> GetBooksPeriodically(string author, TimeSpan interval)
     {
-        return Observable.Interval(interval)
-            .SelectMany(_ => GetBooks(author));
+        return Observable.Defer(() => 
+            Observable.Interval(interval, TaskPoolScheduler.Default)
+                      .SelectMany(_ => GetBooks(author))
+        ).Retry();
     }
     
     public IObservable<BookDto> GetBooks(string author)
     {
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] [POLLING] Pokrećem osvežavanje podataka za autora: {author}");
         string url = $"https://www.googleapis.com/books/v1/volumes?q=inauthor:{Uri.EscapeDataString(author)}&key={_apiKey}";
 
         return Observable.FromAsync(() => _httpClient.GetStringAsync(url))
+            .SubscribeOn(TaskPoolScheduler.Default)
             .Select(json => ParseJson(json))
-            .SelectMany(list => list);
+            .SelectMany(list => list)
+            .Retry(3)
+            .Catch<BookDto, Exception>(ex => {
+                Console.WriteLine($"[ERROR] API greška za autora {author}: {ex.Message}");
+                return Observable.Empty<BookDto>();
+            });
     }
     public List<BookDto> ParseJson(string json)
     {
